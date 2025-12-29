@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IET DDU Gorakhpur | Official Portal</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0b1c2d 0%, #142f4c 50%, #1e3a5f 100%);
+        }
+
+        .hero-pattern {
+            background-image:
+                linear-gradient(rgba(11, 28, 45, 0.75),
+                    rgba(20, 47, 76, 0.75)),
+                url("assets/images/DDU.png"),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+            background-size: cover, cover, auto;
+            background-position: center, center, center;
+            background-repeat: no-repeat;
+        }
+
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ffb703, #ff9500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .counter {
+            transition: all 0.5s ease-out;
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-bar {
+            animation: loading 2s ease-out;
+        }
+
+        @keyframes loading {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- Loading Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-yellow-400 z-50 loading-bar"></div>
+
+    <!-- Header -->
+    <header
+        class="fixed top-0 w-full gradient-bg text-white z-40 transition-all duration-300 backdrop-blur-md bg-opacity-90"
+        id="header">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <img src="assets/images/ddu-logo.png" alt="DDU Logo"
+                        class="h-12 w-12 rounded-full object-cover border-2 border-white bg-white">
+
+                    <div>
+                        <h1 class="text-xl font-bold">IET DDU Gorakhpur</h1>
+                        <p class="text-xs text-gray-300">Institute of Engineering & Technology</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-6">
+                    <a href="#home" class="hover:text-yellow-400 transition-colors">Home</a>
+                    <a href="#about" class="hover:text-yellow-400 transition-colors" data-en="About" data-hi="परिचय">
+                        About
+                    </a>
+                    <a href="#departments" class="hover:text-yellow-400 transition-colors" data-en="Departments"
+                        data-hi="विभाग">
+                        Departments
+                    </a>
+                    <a href="#achievements" class="hover:text-yellow-400 transition-colors" data-en="Achievements"
+                        data-hi="उपलब्धियाँ">
+                        Achievements
+                    </a>
+                    <a href="#app" class="hover:text-yellow-400 transition-colors" data-en="Get App"
+                        data-hi="ऐप प्राप्त करें">
+                        Get App
+                    </a>
+                    <a href="#contact" class="hover:text-yellow-400 transition-colors" data-en="Contact"
+                        data-hi="संपर्क करें">
+                        Contact
+                    </a>
+                    <!-- 🌐 Language Toggle (ADD HERE) -->
+                    <button id="langToggle" class="flex items-center gap-1 text-sm border border-yellow-400 px-3 py-1 rounded-lg
+           hover:bg-yellow-400 hover:text-gray-900 transition-all">
+                        🌐 हिंदी
+                    </button>
+                    <a href="#app"
+                        class="bg-yellow-400 text-gray-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition-all"
+                        data-en="Download App" data-hi="ऐप डाउनलोड करें">
+                        Download App
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-2xl" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 w-64 h-full gradient-bg p-6 lg:hidden" id="mobileMenu">
+            <button class="absolute top-4 right-4 text-2xl" id="closeMobileMenu">
+                <i class="fas fa-times"></i>
+            </button>
+            <nav class="flex flex-col space-y-4 mt-12">
+                <a href="#home" class="hover:text-yellow-400 transition-colors">Home</a>
+                <a href="#about" class="hover:text-yellow-400 transition-colors">About</a>
+                <a href="#departments" class="hover:text-yellow-400 transition-colors">Departments</a>
+                <a href="#achievements" class="hover:text-yellow-400 transition-colors">Achievements</a>
+                <a href="#app" class="hover:text-yellow-400 transition-colors">Get App</a>
+                <a href="#contact" class="hover:text-yellow-400 transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg hero-pattern min-h-screen flex items-center justify-center text-white pt-20">
+        <div class="container mx-auto px-4 text-center">
+
+            <div data-aos="fade-up" data-aos-duration="1000">
+
+                <!-- HEADING -->
+                <h1 class="text-3xl md:text-5xl font-semibold mb-6 leading-tight">
+                    Institute of Engineering & Technology<br>
+                    <span class="text-gradient">DDU Gorakhpur University</span>
+                </h1>
+
+                <!-- SUBTITLE -->
+                <p class="text-lg md:text-xl mb-8 text-gray-300">
+                    Empowering Engineers | Innovating the Future
+                </p>
+
+                <!-- BUTTONS -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#departments"
+                        class="bg-yellow-400 text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-all">
+                        <i class="fas fa-graduation-cap mr-2"></i>Explore Departments
+                    </a>
+
+                    <a href="#app"
+                        class="border-2 border-yellow-400 text-yellow-400 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 hover:text-gray-900 transition-all">
+                        <i class="fas fa-mobile-alt mr-2"></i>Download App
+                    </a>
+                </div>
+
+                <!-- BROCHURE LINK -->
+                <div class="mt-5 flex justify-center">
+                    <a href="assets/IET_Brochure.pdf" target="_blank"
+                        class="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-file-pdf"></i>
+                        <span class="underline">View Institute Brochure (PDF)</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SCROLL ICON -->
+            <div class="float-animation mt-12">
+                <i class="fas fa-chevron-down text-3xl text-yellow-400 pulse-animation"></i>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="text-3xl font-semibold text-blue-900 counter" data-target="2000">0</div>
+                    <p class="text-gray-600 mt-2">Students</p>
+                </div>
+                <div class="text-center" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="text-3xl font-semibold text-blue-900 counter" data-target="75">0</div>
+                    <p class="text-gray-600 mt-2">Faculty Members</p>
+                </div>
+                <div class="text-center" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="text-3xl font-semibold text-blue-900 counter" data-target="50">0</div>
+                    <p class="text-gray-600 mt-2">Research Papers</p>
+                </div>
+                <div class="text-center" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="text-3xl font-semibold text-blue-900 counter" data-target="5">0</div>
+                    <p class="text-gray-600 mt-2">Years of Excellence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800" data-aos="fade-up">
+                About <span class="text-gradient">IET DDU Gorakhpur</span>
+            </h2>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-gray-700 leading-relaxed mb-6 max-w-3xl mx-auto">
+                        The Institute of Engineering & Technology (IET), Deen Dayal Upadhyaya Gorakhpur University,
+                        is a premier technical institute committed to excellence in engineering education,
+                        research, and innovation. IET focuses on nurturing future-ready engineers with strong
+                        academic foundations, ethical values, and problem-solving skills.
+                    </p>
+
+                    <p class="text-gray-700 leading-relaxed mb-8">
+                        The institute comprises five academic departments: Computer Science & Engineering,
+                        Information Technology, Artificial Intelligence & Machine Learning, Electronics &
+                        Communication Engineering, and Mechanical Engineering. Leveraging the academic
+                        ecosystem, research culture, and infrastructure of DDUGU, IET strives to deliver
+                        interdisciplinary and industry-relevant education, preparing technocrats to
+                        contribute meaningfully at regional, national, and global levels.
+                    </p>
+
+                    <!-- Brochure Card -->
+                    <div class="bg-gradient-to-r from-blue-50 to-yellow-50 rounded-lg p-6 text-center">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">
+                            <i class="fas fa-book-open text-yellow-500 mr-2"></i>
+                            IET DDU Gorakhpur – Brochure
+                        </h3>
+                        <p class="text-gray-600 mb-4">Programs, infrastructure, faculty & admissions</p>
+                        <a href="assets/IET_Brochure.pdf" target="_blank"
+                            class="inline-flex items-center bg-yellow-400 text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transform hover:scale-105 transition-all">
+                            <i class="fas fa-download mr-2"></i>Download Brochure
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800" data-aos="fade-up">
+                Departments <span class="text-gradient">Overview</span>
+            </h2>
+
+            <!-- ROW 1: 3 departments -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+
+                <!-- CSE -->
+                <a href="https://ddugu.ac.in/department/DOCSE" target="_blank"
+                    class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-xl p-6 card-hover group"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl mb-4"><i class="fas fa-laptop-code"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Computer Science & Engineering</h3>
+                    <p class="text-blue-100">Building tomorrow's digital world</p>
+                    <div class="mt-4 text-sm">
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i> Learn More
+                    </div>
+                </a>
+
+                <!-- AI/ML -->
+                <a href="https://ddugu.ac.in/department/DOAIML" target="_blank"
+                    class="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-xl p-6 card-hover group"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl mb-4"><i class="fas fa-brain"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Artificial Intelligence & ML</h3>
+                    <p class="text-purple-100">Shaping intelligent futures</p>
+                    <div class="mt-4 text-sm">
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i> Learn More
+                    </div>
+                </a>
+
+                <!-- IT -->
+                <a href="https://ddugu.ac.in/department/DOIT" target="_blank"
+                    class="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-xl p-6 card-hover group"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl mb-4"><i class="fas fa-network-wired"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Information Technology</h3>
+                    <p class="text-green-100">Connecting the digital ecosystem</p>
+                    <div class="mt-4 text-sm">
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i> Learn More
+                    </div>
+                </a>
+            </div>
+
+            <!-- ROW 2: CENTERED 2 departments -->
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+
+
+
+                <!-- Mechanical -->
+                <a href="https://ddugu.ac.in/department/DOME" target="_blank"
+                    class="bg-gradient-to-br from-red-500 to-red-600 text-white rounded-xl p-6 card-hover group w-full md:w-[420px]"
+                    data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl mb-4"><i class="fas fa-cogs"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Mechanical Engineering</h3>
+                    <p class="text-red-100">Engineering motion and power</p>
+                    <div class="mt-4 text-sm">
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i> Learn More
+                    </div>
+                </a>
+
+                <!-- ECE -->
+                <a href="https://ddugu.ac.in/department/DOECE" target="_blank"
+                    class="bg-gradient-to-br from-yellow-500 to-orange-500 text-white rounded-xl p-6 card-hover group w-full md:w-[420px]"
+                    data-aos="fade-up" data-aos-delay="500">
+                    <div class="text-4xl mb-4"><i class="fas fa-microchip"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Electronics & Communication</h3>
+                    <p class="text-yellow-100">Powering connected world</p>
+                    <div class="mt-4 text-sm">
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i> Learn More
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800" data-aos="fade-up">
+                Our <span class="text-gradient">Achievements</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <div class="text-5xl text-yellow-500 mb-4">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Category-1 University</h3>
+                    <p class="text-gray-600">University obtained Category-1 by UGC</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <div class="text-5xl text-yellow-500 mb-4">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Accredited A++ by NAAC</h3>
+                    <p class="text-gray-600">All programs accredited by National Assessment and Accreditation Council
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover" data-aos="fade-up"
+                    data-aos-delay="300">
+                    <div class="text-5xl text-yellow-500 mb-4">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Research Excellence</h3>
+                    <p class="text-gray-600">50+ research publications in international journals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Section -->
+    <section id="app" class="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800" data-aos="fade-up">
+                Official <span class="text-gradient">Mobile App</span>
+            </h2>
+
+            <!-- App Card -->
+            <div
+                class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+
+                <!-- LEFT -->
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Scan to install</h3>
+                        <p class="text-gray-500 text-sm">Use the QR code or store buttons</p>
+                    </div>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="flex flex-col items-center gap-6">
+
+                    <!-- PHONE MOCKUP -->
+                    <div class="relative">
+                        <div class="relative w-[260px] h-[520px] rounded-[2.5rem] bg-black border-8 border-gray-800 shadow-2xl overflow-hidden
+                     rotate-3 hover:rotate-0 transition-transform duration-500">
+
+                            <!-- Notch -->
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-b-xl z-20">
+                            </div>
+
+                            <!-- App Screen -->
+                            <img src="assets/images/app-screen.png" alt="IET DDU App"
+                                class="w-full h-full object-cover">
+
+                            <!-- Floating Notification -->
+                            <div
+                                class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-md px-4 py-3 rounded-xl shadow-lg flex items-center gap-3">
+                                <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-bell text-gray-900"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-sm font-semibold text-gray-900">New Notification</p>
+                                    <p class="text-xs text-gray-600">Exam Schedule Released</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STORE BADGES -->
+                    <div class="flex gap-4 justify-center">
+                        <!-- Google Play -->
+                        <a href="https://play.google.com/store" target="_blank"
+                            class="inline-flex items-center bg-white rounded-xl px-4 py-3 shadow-md hover:shadow-lg transition-all hover:-translate-y-1">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                alt="Get it on Google Play" class="h-10">
+                        </a>
+
+                        <!-- App Store -->
+                        <a href="https://www.apple.com/app-store/" target="_blank"
+                            class="inline-flex items-center bg-gray-900 rounded-xl px-4 py-3 shadow-md hover:shadow-lg transition-all hover:-translate-y-1">
+                            <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                                alt="Download on the App Store" class="h-10">
+                        </a>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- App Features -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+        <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+            <i class="fas fa-bell text-4xl text-yellow-400 mb-3"></i>
+            <h3 class="font-semibold mb-2">Instant Notifications</h3>
+            <p class="text-gray-300 text-sm">Never miss important updates</p>
+        </div>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+            <i class="fas fa-calendar-alt text-4xl text-yellow-400 mb-3"></i>
+            <h3 class="font-semibold mb-2">Academic Calendar</h3>
+            <p class="text-gray-300 text-sm">Track exams and events</p>
+        </div>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="500">
+            <i class="fas fa-user-graduate text-4xl text-yellow-400 mb-3"></i>
+            <h3 class="font-semibold mb-2">Student Portal</h3>
+            <p class="text-gray-300 text-sm">Access all services in one place</p>
+        </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800" data-aos="fade-up">
+                Get in <span class="text-gradient">Touch</span>
+            </h2>
+
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-800">Contact Information</h3>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-map-marker-alt text-yellow-500 text-xl w-6"></i>
+                            <div>
+                                <p class="font-semibold">Address</p>
+                                <p class="text-gray-600">Gorakhpur, Uttar Pradesh, India</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-envelope text-yellow-500 text-xl w-6"></i>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <p class="text-gray-600">info@ietgorakhpur.ac.in</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-phone text-yellow-500 text-xl w-6"></i>
+                            <div>
+                                <p class="font-semibold">Phone</p>
+                                <p class="text-gray-600">+91-XXXXXXXXXX</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <!-- Social Media -->
+                    <div class="mt-8">
+                        <p class="font-semibold mb-4">Follow Us</p>
+
+                        <div class="flex space-x-4">
+
+                            <!-- Facebook -->
+                            <a href="https://www.facebook.com/DDUGorakhpuruniv" target="_blank"
+                                aria-label="IET DDU Facebook"
+                                class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+
+                            <!-- X (Twitter) -->
+                            <a href="https://twitter.com/DDUGU_Official" target="_blank" aria-label="IET DDU X"
+                                class="bg-black text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-900 transition-colors">
+                                <i class="fa-brands fa-x-twitter"></i>
+                            </a>
+
+
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/ietcseddu" target="_blank" aria-label="IET DDU Instagram"
+                                class="bg-pink-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-700 transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+
+                            <!-- LinkedIn -->
+                            <a href="https://www.linkedin.com/company/iet-ddugu/" target="_blank"
+                                aria-label="IET DDU LinkedIn"
+                                class="bg-blue-700 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-800 transition-colors">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-800">Quick Contact</h3>
+                    <form id="contactForm" class="space-y-4">
+                        <input type="text" placeholder="Your Name"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-yellow-500">
+                        <input type="email" placeholder="Your Email"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-yellow-500">
+                        <textarea placeholder="Your Message" rows="4"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-yellow-500"></textarea>
+                        <button type="submit"
+                            class="w-full bg-yellow-400 text-gray-900 py-3 rounded-lg font-semibold hover:bg-yellow-300 transform hover:scale-105 transition-all">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex-shrink-0">
+                            <img src="assets/images/ddu-logo.png" alt="DDU Logo"
+                                class="h-11 w-11 rounded-full object-cover border border-white/80 bg-white shadow-sm">
+                        </div>
+                        <h3 class="font-semibold text-base leading-tight">
+                            IET DDU Gorakhpur
+                        </h3>
+                    </div>
+
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Empowering engineers to innovate and lead in the global
+                        technological landscape.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#home" data-en="Home" data-hi="होम"
+                                class="hover:text-yellow-400 transition-colors">
+                                Home
+                            </a>
+                        </li>
+                        <li><a href="#about" class="hover:text-yellow-400 transition-colors">About Us</a></li>
+                        <li><a href="#departments" class="hover:text-yellow-400 transition-colors">Departments</a></li>
+                        <li><a href="#contact" class="hover:text-yellow-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="assets/IET_Brochure.pdf" target="_blank"
+                                class="hover:text-yellow-400 transition-colors">Brochure</a></li>
+                        <li><a href="assets/holiday_list(2025).pdf"
+                                class="hover:text-yellow-400 transition-colors">Academic Calendar</a></li>
+                        <li><a href="https://ddugu.ac.in/lib-virtual-library.php#gsc.tab=0" target="_blank"
+                                class="hover:text-yellow-400 transition-colors">Library</a></li>
+                        <li><a href="https://ddugu.ac.in/ccpc.php#gsc.tab=0" target="_blank"
+                                class="hover:text-yellow-400 transition-colors">Placement Portal</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Newsletter</h4>
+                    <p class="text-gray-300 text-sm mb-4">Subscribe to get latest updates</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email"
+                            class="flex-1 px-3 py-2 rounded-l-lg text-gray-900">
+                        <button
+                            class="bg-yellow-400 text-gray-900 px-4 py-2 rounded-r-lg hover:bg-yellow-300 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="text-gray-400">© 2025 Institute of Engineering & Technology, DDU Gorakhpur. All rights
+                    reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop"
+        class="back-to-top fixed bottom-8 right-8 bg-yellow-400 text-gray-900 w-12 h-12 rounded-full shadow-lg hover:bg-yellow-300 transition-all z-30">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Close mobile menu when clicking on links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Header Shadow on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const backToTop = document.getElementById('backToTop');
+
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.3)';
+                backToTop.classList.add('show');
+            } else {
+                header.style.boxShadow = 'none';
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Back to Top
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const countUp = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(countUp, 10);
+                } else {
+                    counter.innerText = target + '+';
+                }
+            });
+        };
+
+        // Trigger counter animation when in viewport
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    countUp();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => {
+            observer.observe(counter.parentElement);
+        });
+
+        // Form Submission (prevent default for demo)
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        });
+
+        // Remove loading bar after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loading-bar').style.display = 'none';
+            }, 2000);
+        });
+    </script>
+    <!-- 🌐 LANGUAGE TOGGLE SCRIPT (ADD HERE) -->
+    <script>
+        const langBtn = document.getElementById("langToggle");
+
+        // Safety check (important)
+        if (langBtn) {
+            let currentLang = localStorage.getItem("lang") || "en";
+
+            function switchLanguage(lang) {
+                document.querySelectorAll("[data-en]").forEach(el => {
+                    el.textContent = el.getAttribute(`data-${lang}`);
+                });
+
+                langBtn.textContent = lang === "en" ? "🌐 हिंदी" : "🌐 English";
+                localStorage.setItem("lang", lang);
+            }
+
+            // Initial load
+            switchLanguage(currentLang);
+
+            langBtn.addEventListener("click", () => {
+                currentLang = currentLang === "en" ? "hi" : "en";
+                switchLanguage(currentLang);
+            });
+        }
+    </script>
+
+
+    <!-- 📩 CONTACT FORM SUBMISSION SCRIPT -->
+    <script>
+        const contactForm = document.getElementById("contactForm");
+
+        if (contactForm) {
+            contactForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const data = {
+                    name: e.target[0].value,
+                    email: e.target[1].value,
+                    message: e.target[2].value
+                };
+
+                try {
+                    const res = await fetch("http://localhost:5000/api/contact", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await res.json();
+                    alert(result.message);
+                    e.target.reset();
+                } catch (err) {
+                    alert("Error sending message");
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
